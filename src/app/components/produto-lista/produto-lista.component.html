@@ -1,0 +1,60 @@
+<div class="page-header">
+  <h1 class="page-title">Lista de Produtos</h1>
+  <p class="page-subtitle">Gerencie seus produtos e visualize o estoque</p>
+</div>
+
+<div *ngIf="loading" class="loading-container">
+  <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  <p>Carregando produtos...</p>
+</div>
+
+<div *ngIf="!loading">
+  <div class="produtos-grid" *ngIf="produtos.length > 0">
+    <div class="produto-card" *ngFor="let produto of produtos">
+      <div class="card-header">
+        <h3 class="card-nome">{{ produto.nome }}</h3>
+      </div>
+      
+      <div class="card-content">
+        <div class="card-preco">{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</div>
+        
+        <div class="estoque-container">
+          <div *ngIf="produto.carregandoEstoque" class="estoque-loading">
+            <mat-progress-spinner diameter="24" mode="indeterminate"></mat-progress-spinner>
+          </div>
+          
+          <div *ngIf="!produto.carregandoEstoque && produto.estoque" class="estoque-info">
+            <span class="quantidade">{{ produto.estoque.quantidadeEstoque }} unidades</span>
+            <span class="estoque-mensagem">{{ produto.estoque.mensagem }}</span>
+          </div>
+          
+          <div *ngIf="!produto.carregandoEstoque && !produto.estoque" class="estoque-erro">
+            <span class="erro-texto">Erro ao carregar</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-actions">
+        <button mat-stroked-button color="primary" class="action-button-text" [routerLink]="['/produtos', produto.id]">
+          Visualizar
+        </button>
+        <button mat-stroked-button color="accent" class="action-button-text" [routerLink]="['/produtos/editar', produto.id]">
+          Editar
+        </button>
+        <button mat-stroked-button color="warn" class="action-button-text" (click)="deletarProduto(produto.id!)">
+          Deletar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="produtos.length === 0" class="empty-state">
+    <mat-icon>inventory_2</mat-icon>
+    <h3>Nenhum produto encontrado</h3>
+    <p>Comece adicionando seu primeiro produto para gerenciar seu inventário.</p>
+    <button mat-raised-button color="primary" class="add-button" [routerLink]="['/produtos/novo']">
+      <mat-icon>add</mat-icon>
+      <span>Adicionar Produto</span>
+    </button>
+  </div>
+</div>

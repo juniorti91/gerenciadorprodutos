@@ -1,0 +1,47 @@
+<div class="app-container">
+  <!-- Header moderno -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-container">
+        <div class="logo-container">
+        </div>
+        <h1 class="brand-title"><span>Gerenciador de Produtos</span></h1>
+      </div>
+      
+      <!-- Navegação desktop -->
+      <nav class="nav-container">
+          <div class="main-nav-btns">
+            <button mat-stroked-button color="primary" routerLink="/produtos" routerLinkActive="active" class="nav-btn">Listar Produtos</button>
+            <button mat-flat-button color="accent" routerLink="/produtos/novo" routerLinkActive="active" class="nav-btn">Novo Produto</button>
+          </div>
+      </nav>
+      
+    </div>
+    
+    <!-- Menu mobile -->
+    <div class="mobile-menu" [class.open]="mobileMenuOpen">
+      <nav class="mobile-nav">
+        <a class="mobile-nav-item" routerLink="/produtos" routerLinkActive="active" (click)="closeMobileMenu()">
+          <span>Listar Produtos</span>
+        </a>
+        <a class="mobile-nav-item" routerLink="/produtos/novo" routerLinkActive="active" (click)="closeMobileMenu()">
+          <span>Novo Produto</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Conteúdo principal -->
+  <main class="main-content">
+    <div class="content-container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>© 2023 Gerenciador de Produtos | Desenvolvido com Angular</p>
+    </div>
+  </footer>
+</div>

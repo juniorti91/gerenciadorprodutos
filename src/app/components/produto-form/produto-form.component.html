@@ -1,0 +1,69 @@
+<div class="container">
+  <mat-card class="header-card">
+    <div style="padding: 18px 24px 8px 24px;">
+      <div style="color: #fff; font-size: 1.1rem; margin-bottom: 8px; min-height: 24px;">
+        {{ produtoForm.get('nome')?.value || (isEditMode ? 'Editar Produto' : 'Novo Produto') }}
+      </div>
+      <div class="price-section">
+        <h2 class="price" style="color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); font-size: 2.5rem; font-weight: 600; margin: 0;">
+          {{ produtoForm.get('preco')?.value ? (produtoForm.get('preco')?.value | currency:'BRL':'symbol':'1.2-2') : 'R$0,00' }}
+        </h2>
+      </div>
+    </div>
+  </mat-card>
+
+  <form [formGroup]="produtoForm" (ngSubmit)="onSubmit()" class="produto-form">
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Descrição</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <input matInput formControlName="nome" required placeholder="Nome do Produto*">
+          <mat-error *ngIf="produtoForm.get('nome')?.touched && produtoForm.get('nome')?.invalid">
+            {{ getErrorMessage('Nome') }}
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <textarea matInput formControlName="descricao" rows="3" placeholder="Descrição do Produto*"></textarea>
+          <mat-error *ngIf="produtoForm.get('descricao')?.touched && produtoForm.get('descricao')?.invalid">
+            {{ getErrorMessage('Descrição') }}
+          </mat-error>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Preço e Estoque</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <input matInput type="number" step="0.01" formControlName="preco" required placeholder="Preço*">
+              <span matTextPrefix>R$ </span>
+              <mat-error *ngIf="produtoForm.get('preco')?.touched && produtoForm.get('preco')?.invalid">
+                {{ getErrorMessage('Preço') }}
+              </mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="half-width">
+              <input matInput type="number" formControlName="quantidadeEstoque" required min="0" placeholder="Estoque*">
+              <mat-error *ngIf="produtoForm.get('quantidadeEstoque')?.touched && produtoForm.get('quantidadeEstoque')?.invalid">
+                {{ getErrorMessage('Quantidade em Estoque') }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+    <mat-card class="actions-card">
+      <mat-card-actions align="end">
+        <button mat-button (click)="onCancel()" [disabled]="loading">
+          Voltar à Lista
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="loading || produtoForm.invalid">
+          {{ loading ? 'Salvando...' : (isEditMode ? 'Atualizar' : 'Criar') }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div>

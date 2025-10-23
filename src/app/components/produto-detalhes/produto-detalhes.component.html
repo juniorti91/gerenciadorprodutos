@@ -1,0 +1,127 @@
+<div class="container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    <p>Carregando produto...</p>
+  </div>
+
+  <!-- Product Details -->
+  <div *ngIf="!loading && produto" class="product-details">
+    <!-- Header Card -->
+    <mat-card class="header-card">
+      <mat-card-header>
+        <mat-card-title>{{ produto.nome }}</mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div class="price-section">
+          <h2 class="price">{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</h2>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Description Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          Descrição
+        </mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <p class="description">{{ produto.descricao }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Stock Information Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          Informações de Estoque
+        </mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div *ngIf="loadingEstoque" class="estoque-loading">
+          <mat-progress-spinner diameter="30" mode="indeterminate"></mat-progress-spinner>
+          <p>Carregando informações de estoque...</p>
+        </div>
+
+
+        <div *ngIf="!loadingEstoque && estoque" class="estoque-details">
+          <div class="estoque-item">
+            <div class="estoque-info">
+              <span class="label">Quantidade Disponível:</span>
+              <span class="value">{{ estoque.quantidadeEstoque }} unidades</span>
+            </div>
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <div class="estoque-item">
+            <div class="estoque-info">
+              <span class="label">Mensagem:</span>
+              <span class="value">{{ estoque.mensagem }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!loadingEstoque && !estoque" class="estoque-erro">
+          <span style="color: #d32f2f; font-weight: bold;">Erro</span>
+          <p>Não foi possível carregar as informações de estoque.</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Product Information Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          Informações do Produto
+        </mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div class="product-info">
+          <div class="info-item">
+            <span class="label">ID do Produto:</span>
+            <span class="value">{{ produto.id }}</span>
+          </div>
+          
+          <mat-divider></mat-divider>
+          
+          <div class="info-item">
+            <span class="label">Nome:</span>
+            <span class="value">{{ produto.nome }}</span>
+          </div>
+          
+          <mat-divider></mat-divider>
+          
+
+          
+          <div class="info-item">
+            <span class="label">Preço:</span>
+            <span class="value price-value">{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Actions Card -->
+    <mat-card class="actions-card">
+      <mat-card-actions align="end">
+        <button mat-button (click)="voltarParaLista()">
+          Voltar à Lista
+        </button>
+        
+        <button mat-raised-button color="primary" (click)="editarProduto()">
+          Editar
+        </button>
+        
+        <button mat-raised-button color="warn" (click)="deletarProduto()">
+          Deletar
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
